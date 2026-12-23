@@ -1,0 +1,1251 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DayFlow — Твой личный центр</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #f6f7f4;
+    --surface: #ffffff;
+    --text: #303b36;
+    --muted: #929b94;
+    --green: #729b83;
+    --green-light: #e8f0e9;
+    --purple-light: #efebf7;
+    --orange-light: #f8eee5;
+    --blue-light: #eaf0f7;
+    --border: #edf0ec;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', Arial, sans-serif;
+    min-height: 100vh;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+}
+
+.sidebar {
+    background: #fff;
+    border-right: 1px solid var(--border);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    padding: 0 12px;
+    margin-bottom: 48px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.menu-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    padding: 0 12px;
+    margin-bottom: 12px;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav button {
+    background: transparent;
+    border: 0;
+    color: #78827b;
+    text-align: left;
+    padding: 13px 14px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 14px;
+}
+
+.nav button:hover,
+.nav button.active {
+    background: var(--green-light);
+    color: #537b62;
+}
+
+.nav-icon {
+    font-size: 18px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    background: var(--green-light);
+    padding: 18px;
+    border-radius: 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #587261;
+}
+
+.main {
+    padding: 36px 5%;
+    min-width: 0;
+    max-width: 1800px;
+    width: 100%;
+    margin: auto;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.date {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+h1 {
+    font-size: clamp(25px, 3vw, 34px);
+    margin: 0;
+    letter-spacing: -1.2px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.top-button, .primary {
+    border: none;
+    border-radius: 12px;
+    background: var(--green);
+    color: white;
+    padding: 13px 19px;
+    font-weight: 600;
+}
+
+.top-button:hover, .primary:hover {
+    background: #5e866e;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    padding: 21px;
+    border-radius: 17px;
+    background: white;
+    border: 1px solid var(--border);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-icon {
+    font-size: 20px;
+}
+
+.stat-number {
+    font-size: 30px;
+    font-weight: 700;
+    margin-top: 16px;
+}
+
+.stat-caption {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(270px, 0.85fr);
+    gap: 20px;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 23px;
+    min-width: 0;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.card-heading h2 {
+    font-size: 17px;
+    margin: 0;
+}
+
+.small-muted {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.task-form {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 17px;
+}
+
+input, textarea, select {
+    border: 1px solid var(--border);
+    background: #fafbf9;
+    color: var(--text);
+    border-radius: 10px;
+    padding: 12px;
+    outline: none;
+    width: 100%;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #9ab6a2;
+}
+
+.task-form input {
+    min-width: 0;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 15px;
+}
+
+.filter {
+    border: 0;
+    background: #f3f5f2;
+    color: #7d877f;
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.filter.active {
+    background: var(--green-light);
+    color: #537b62;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 4px;
+    border-bottom: 1px solid #f1f3f0;
+}
+
+.task-item:last-child {
+    border-bottom: 0;
+}
+
+.task-item input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--green);
+    flex-shrink: 0;
+}
+
+.task-name {
+    flex: 1;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.task-item.done .task-name {
+    text-decoration: line-through;
+    color: #a7afa9;
+}
+
+.task-category {
+    font-size: 11px;
+    color: #84958a;
+    background: var(--green-light);
+    padding: 5px 8px;
+    border-radius: 7px;
+}
+
+.icon-button {
+    background: transparent;
+    border: 0;
+    color: #a1aaa3;
+    padding: 5px;
+}
+
+.icon-button:hover {
+    color: #bd6868;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px 10px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.progress-line {
+    height: 8px;
+    border-radius: 20px;
+    background: #edf1ed;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #88aa92;
+    border-radius: 20px;
+    transition: width .3s;
+}
+
+.note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.note-item {
+    padding: 14px;
+    border-radius: 12px;
+    background: #f7f5fa;
+    margin-bottom: 10px;
+}
+
+.note-item h3 {
+    font-size: 14px;
+    margin: 0 0 7px;
+}
+
+.note-item p {
+    font-size: 13px;
+    color: #82838d;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+.note-actions {
+    text-align: right;
+    margin-top: 8px;
+}
+
+.habit-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 0;
+    border-bottom: 1px solid #f0f2ef;
+}
+
+.habit-item:last-child {
+    border: 0;
+}
+
+.habit-name {
+    flex: 1;
+    font-size: 13px;
+}
+
+.habit-check {
+    border: 1px solid #dfe7df;
+    background: white;
+    color: #91a296;
+    width: 31px;
+    height: 31px;
+    border-radius: 9px;
+}
+
+.habit-check.done {
+    background: var(--green-light);
+    border-color: #d3e4d6;
+    color: #537b62;
+}
+
+.habit-add {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.habit-add input {
+    min-width: 0;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-content {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 25px;
+    min-height: 320px;
+}
+
+.page-content h2 {
+    margin-top: 0;
+}
+
+.plan-item {
+    display: flex;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.plan-time {
+    color: var(--green);
+    font-weight: 700;
+    min-width: 65px;
+}
+
+.plan-text {
+    flex: 1;
+}
+
+.plan-delete {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+}
+
+.form-row {
+    display: flex;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+@media (min-width: 1500px) {
+    .main {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+}
+
+@media (max-width: 950px) {
+    .layout {
+        grid-template-columns: 190px minmax(0, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        padding: 12px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+        margin: 0 0 10px;
+        font-size: 20px;
+    }
+
+    .menu-label, .sidebar-bottom {
+        display: none;
+    }
+
+    .nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .nav button {
+        flex-direction: column;
+        gap: 4px;
+        padding: 9px 13px;
+        white-space: nowrap;
+        font-size: 11px;
+    }
+
+    .main {
+        padding: 24px 14px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        margin-bottom: 22px;
+    }
+
+    .top-button {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .stats {
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-number {
+        font-size: 24px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    .task-form {
+        flex-direction: column;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+    <div class="logo">day<span>flow.</span></div>
+
+    <div class="menu-label">Рабочее пространство</div>
+
+    <nav class="nav">
+        <button class="active" data-page="home">
+            <span class="nav-icon">⌂</span> Главная
+        </button>
+        <button data-page="tasks">
+            <span class="nav-icon">☑</span> Задачи
+        </button>
+        <button data-page="notes">
+            <span class="nav-icon">▤</span> Заметки
+        </button>
+        <button data-page="planner">
+            <span class="nav-icon">▦</span> План дня
+        </button>
+        <button data-page="habits">
+            <span class="nav-icon">✿</span> Привычки
+        </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+        🌱 Маленькие шаги каждый день приводят к большим результатам.
+    </div>
+
+</aside>
+
+<main class="main">
+
+<!-- ГЛАВНАЯ -->
+
+<section class="page active" id="home">
+
+    <div class="topbar">
+        <div>
+            <div class="date" id="today"></div>
+            <h1>Твоё пространство</h1>
+            <div class="subtitle">Всё важное — в одном месте.</div>
+        </div>
+
+        <button class="top-button" id="quickAdd">+ Новая задача</button>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Все задачи</span>
+                <span class="stat-icon">☑</span>
+            </div>
+            <div class="stat-number" id="totalStat">0</div>
+            <div class="stat-caption">Всего в списке</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>В процессе</span>
+                <span class="stat-icon">◷</span>
+            </div>
+            <div class="stat-number" id="activeStat">0</div>
+            <div class="stat-caption">Осталось выполнить</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Выполнено</span>
+                <span class="stat-icon">✓</span>
+            </div>
+            <div class="stat-number" id="doneStat">0</div>
+            <div class="stat-caption">Уже сделано</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Привычки</span>
+                <span class="stat-icon">✿</span>
+            </div>
+            <div class="stat-number" id="habitStat">0</div>
+            <div class="stat-caption">Отмечено сегодня</div>
+        </div>
+
+    </div>
+
+    <div class="content-grid">
+
+        <div class="column">
+
+            <div class="card">
+                <div class="card-heading">
+                    <h2>Мои задачи</h2>
+                    <span class="small-muted">Твой список дел</span>
+                </div>
+
+                <form class="task-form" id="taskForm">
+                    <input id="taskInput" placeholder="Что нужно сделать?" required>
+                    <select id="taskCategory">
+                        <option>Личное</option>
+                        <option>Работа</option>
+                        <option>Учёба</option>
+                    </select>
+                    <button class="primary">Добавить</button>
+                </form>
+
+                <div class="filters">
+                    <button class="filter active" data-filter="all">Все</button>
+                    <button class="filter" data-filter="active">Активные</button>
+                    <button class="filter" data-filter="done">Выполненные</button>
+                </div>
+
+                <div id="taskList"></div>
+
+                <div class="small-muted" id="taskProgressText"></div>
+                <div class="progress-line">
+                    <div class="progress-fill" id="taskProgress"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-heading">
+                    <h2>Мои заметки</h2>
+                    <span class="small-muted">Идеи и мысли</span>
+                </div>
+
+                <form class="note-form" id="noteForm">
+                    <input id="noteTitle" placeholder="Название заметки" required>
+                    <textarea id="noteText" placeholder="Запиши свою идею..."></textarea>
+                    <button class="primary">Сохранить заметку</button>
+                </form>
+
+                <div id="noteList"></div>
+            </div>
+
+        </div>
+
+        <div class="column">
+
+            <div class="card">
+                <div class="card-heading">
+                    <h2>Привычки</h2>
+                    <span class="small-muted">Каждый день</span>
+                </div>
+
+                <div id="habitList"></div>
+
+                <form class="habit-add" id="habitForm">
+                    <input id="habitInput" placeholder="Новая привычка" required>
+                    <button class="primary">+</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-heading">
+                    <h2>План на день</h2>
+                    <span class="small-muted">Твоё расписание</span>
+                </div>
+
+                <form class="note-form" id="planForm">
+                    <input type="time" id="planTime" required>
+                    <input id="planText" placeholder="Что запланировано?" required>
+                    <button class="primary">Добавить в план</button>
+                </form>
+
+                <div id="planList"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ЗАДАЧИ -->
+
+<section class="page" id="tasks">
+    <div class="topbar">
+        <div>
+            <div class="date">Организация дел</div>
+            <h1>Все задачи</h1>
+            <div class="subtitle">Управляй своими планами.</div>
+        </div>
+    </div>
+
+    <div class="page-content">
+        <h2>Список задач</h2>
+        <p class="small-muted">Добавляй задачи на главной странице. Здесь отображается тот же список.</p>
+        <div id="allTasks"></div>
+    </div>
+</section>
+
+<!-- ЗАМЕТКИ -->
+
+<section class="page" id="notes">
+    <div class="topbar">
+        <div>
+            <div class="date">Твои записи</div>
+            <h1>Заметки</h1>
+            <div class="subtitle">Сохраняй идеи, планы и мысли.</div>
+        </div>
+    </div>
+
+    <div class="page-content">
+        <h2>Все заметки</h2>
+        <p class="small-muted">Создавай заметки на главной странице.</p>
+        <div id="allNotes"></div>
+    </div>
+</section>
+
+<!-- ПЛАН ДНЯ -->
+
+<section class="page" id="planner">
+    <div class="topbar">
+        <div>
+            <div class="date">Твоё расписание</div>
+            <h1>План дня</h1>
+            <div class="subtitle">Распредели время для важных дел.</div>
+        </div>
+    </div>
+
+    <div class="page-content">
+        <h2>Расписание</h2>
+        <p class="small-muted">Добавляй события на главной странице.</p>
+        <div id="allPlans"></div>
+    </div>
+</section>
+
+<!-- ПРИВЫЧКИ -->
+
+<section class="page" id="habits">
+    <div class="topbar">
+        <div>
+            <div class="date">Твой прогресс</div>
+            <h1>Привычки</h1>
+            <div class="subtitle">Отмечай маленькие ежедневные достижения.</div>
+        </div>
+    </div>
+
+    <div class="page-content">
+        <h2>Мои привычки</h2>
+        <p class="small-muted">Управляй привычками на главной странице.</p>
+        <div id="allHabits"></div>
+    </div>
+</section>
+
+</main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function load(key, fallback) {
+    try {
+        const value = JSON.parse(localStorage.getItem("dayflow_" + key));
+        return Array.isArray(value) ? value : fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+let tasks = load("tasks", []);
+let notes = load("notes", []);
+let habits = load("habits", [
+    {id: 1, name: "Прочитать 10 страниц", days: []},
+    {id: 2, name: "Сделать зарядку", days: []},
+    {id: 3, name: "Изучить что-то новое", days: []}
+]);
+let plans = load("plans", []);
+let currentFilter = "all";
+
+function save(key, data) {
+    localStorage.setItem("dayflow_" + key, JSON.stringify(data));
+}
+
+function makeId() {
+    return Date.now().toString() + Math.random().toString(16).slice(2);
+}
+
+function todayKey() {
+    const d = new Date();
+    return d.getFullYear() + "-" +
+        String(d.getMonth() + 1).padStart(2, "0") + "-" +
+        String(d.getDate()).padStart(2, "0");
+}
+
+$("today").textContent = new Date().toLocaleDateString("ru-RU", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+});
+
+function switchPage(page) {
+    document.querySelectorAll(".page").forEach(el => {
+        el.classList.remove("active");
+    });
+
+    $(page).classList.add("active");
+
+    document.querySelectorAll(".nav button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === page);
+    });
+
+    renderAll();
+}
+
+document.querySelectorAll(".nav button").forEach(btn => {
+    btn.addEventListener("click", () => switchPage(btn.dataset.page));
+});
+
+$("quickAdd").addEventListener("click", () => {
+    switchPage("home");
+    $("taskInput").focus();
+    window.scrollTo({top: 0, behavior: "smooth"});
+});
+
+function renderTasks() {
+    const completed = tasks.filter(t => t.done).length;
+    const active = tasks.length - completed;
+
+    $("totalStat").textContent = tasks.length;
+    $("activeStat").textContent = active;
+    $("doneStat").textContent = completed;
+
+    const percent = tasks.length
+        ? Math.round(completed / tasks.length * 100)
+        : 0;
+
+    $("taskProgress").style.width = percent + "%";
+    $("taskProgressText").textContent =
+        "Выполнено " + percent + "% задач";
+
+    const visible = tasks.filter(t => {
+        if (currentFilter === "active") return !t.done;
+        if (currentFilter === "done") return t.done;
+        return true;
+    });
+
+    $("taskList").replaceChildren();
+
+    if (!visible.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "Пока здесь нет задач 🌿";
+        $("taskList").append(empty);
+    }
+
+    visible.forEach(task => {
+        const row = document.createElement("div");
+        row.className = "task-item" + (task.done ? " done" : "");
+
+        const check = document.createElement("input");
+        check.type = "checkbox";
+        check.checked = task.done;
+
+        check.addEventListener("change", () => {
+            task.done = check.checked;
+            save("tasks", tasks);
+            renderAll();
+        });
+
+        const name = document.createElement("span");
+        name.className = "task-name";
+        name.textContent = task.text;
+
+        const category = document.createElement("span");
+        category.className = "task-category";
+        category.textContent = task.category;
+
+        const edit = document.createElement("button");
+        edit.className = "icon-button";
+        edit.textContent = "✎";
+        edit.title = "Изменить";
+
+        edit.addEventListener("click", () => {
+            const value = prompt("Измени задачу:", task.text);
+            if (value === null || !value.trim()) return;
+            task.text = value.trim();
+            save("tasks", tasks);
+            renderAll();
+        });
+
+        const remove = document.createElement("button");
+        remove.className = "icon-button";
+        remove.textContent = "×";
+        remove.title = "Удалить";
+
+        remove.addEventListener("click", () => {
+            tasks = tasks.filter(t => t.id !== task.id);
+            save("tasks", tasks);
+            renderAll();
+        });
+
+        row.append(check, name, category, edit, remove);
+        $("taskList").append(row);
+    });
+
+    $("allTasks").replaceChildren();
+
+    tasks.forEach(task => {
+        const p = document.createElement("p");
+        p.textContent = (task.done ? "✓ " : "○ ") +
+            task.text + " — " + task.category;
+        $("allTasks").append(p);
+    });
+
+    document.querySelectorAll(".filter").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === currentFilter);
+    });
+}
+
+$("taskForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    tasks.push({
+        id: makeId(),
+        text: $("taskInput").value.trim(),
+        category: $("taskCategory").value,
+        done: false
+    });
+
+    $("taskInput").value = "";
+    save("tasks", tasks);
+    renderAll();
+});
+
+document.querySelectorAll(".filter").forEach(btn => {
+    btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        renderTasks();
+    });
+});
+
+function renderNotes() {
+    $("noteList").replaceChildren();
+    $("allNotes").replaceChildren();
+
+    if (!notes.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "Твои идеи появятся здесь ✨";
+        $("noteList").append(empty);
+    }
+
+    notes.forEach(note => {
+        const card = document.createElement("div");
+        card.className = "note-item";
+
+        const title = document.createElement("h3");
+        title.textContent = note.title;
+
+        const body = document.createElement("p");
+        body.textContent = note.text;
+
+        const actions = document.createElement("div");
+        actions.className = "note-actions";
+
+        const edit = document.createElement("button");
+        edit.className = "icon-button";
+        edit.textContent = "Изменить";
+
+        edit.addEventListener("click", () => {
+            const value = prompt("Название заметки:", note.title);
+            if (value === null || !value.trim()) return;
+            note.title = value.trim();
+            save("notes", notes);
+            renderAll();
+        });
+
+        const remove = document.createElement("button");
+        remove.className = "icon-button";
+        remove.textContent = "Удалить";
+
+        remove.addEventListener("click", () => {
+            notes = notes.filter(n => n.id !== note.id);
+            save("notes", notes);
+            renderAll();
+        });
+
+        actions.append(edit, remove);
+        card.append(title, body, actions);
+        $("noteList").append(card);
+
+        const copy = document.createElement("div");
+        copy.className = "note-item";
+
+        const copyTitle = document.createElement("h3");
+        copyTitle.textContent = note.title;
+
+        const copyBody = document.createElement("p");
+        copyBody.textContent = note.text;
+
+        copy.append(copyTitle, copyBody);
+        $("allNotes").append(copy);
+    });
+}
+
+$("noteForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    notes.unshift({
+        id: makeId(),
+        title: $("noteTitle").value.trim(),
+        text: $("noteText").value.trim()
+    });
+
+    $("noteTitle").value = "";
+    $("noteText").value = "";
+
+    save("notes", notes);
+    renderAll();
+});
+
+function renderHabits() {
+    const today = todayKey();
+
+    const count = habits.filter(h => h.days.includes(today)).length;
+    $("habitStat").textContent = count + "/" + habits.length;
+
+    $("habitList").replaceChildren();
+    $("allHabits").replaceChildren();
+
+    if (!habits.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "Добавь свою первую привычку 🌱";
+        $("habitList").append(empty);
+    }
+
+    habits.forEach(habit => {
+        const done = habit.days.includes(today);
+
+        const row = document.createElement("div");
+        row.className = "habit-item";
+
+        const name = document.createElement("span");
+        name.className = "habit-name";
+        name.textContent = habit.name;
+
+        const check = document.createElement("button");
+        check.className = "habit-check" + (done ? " done" : "");
+        check.textContent = done ? "✓" : "○";
+        check.title = "Отметить привычку";
+
+        check.addEventListener("click", () => {
+            if (habit.days.includes(today)) {
+                habit.days = habit.days.filter(d => d !== today);
+            } else {
+                habit.days.push(today);
+            }
+
+            save("habits", habits);
+            renderAll();
+        });
+
+        const remove = document.createElement("button");
+        remove.className = "icon-button";
+        remove.textContent = "×";
+
+        remove.addEventListener("click", () => {
+            habits = habits.filter(h => h.id !== habit.id);
+            save("habits", habits);
+            renderAll();
+        });
+
+        row.append(name, check, remove);
+        $("habitList").append(row);
+
+        const copy = document.createElement("p");
+        copy.textContent = (done ? "✓ " : "○ ") + habit.name;
+        $("allHabits").append(copy);
+    });
+}
+
+$("habitForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    habits.push({
+        id: makeId(),
+        name: $("habitInput").value.trim(),
+        days: []
+    });
+
+    $("habitInput").value = "";
+    save("habits", habits);
+    renderAll();
+});
+
+function renderPlans() {
+    $("planList").replaceChildren();
+    $("allPlans").replaceChildren();
+
+    if (!plans.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "Пока нет запланированных событий 🗓";
+        $("planList").append(empty);
+    }
+
+    const sorted = [...plans].sort((a, b) => a.time.localeCompare(b.time));
+
+    sorted.forEach(plan => {
+        const row = document.createElement("div");
+        row.className = "plan-item";
+
+        const time = document.createElement("span");
+        time.className = "plan-time";
+        time.textContent = plan.time;
+
+        const text = document.createElement("span");
+        text.className = "plan-text";
+        text.textContent = plan.text;
+
+        const remove = document.createElement("button");
+        remove.className = "plan-delete";
+        remove.textContent = "×";
+
+        remove.addEventListener("click", () => {
+            plans = plans.filter(p => p.id !== plan.id);
+            save("plans", plans);
+            renderAll();
+        });
+
+        row.append(time, text, remove);
+        $("planList").append(row);
+
+        const copy = document.createElement("p");
+        copy.textContent = plan.time + " — " + plan.text;
+        $("allPlans").append(copy);
+    });
+}
+
+$("planForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    plans.push({
+        id: makeId(),
+        time: $("planTime").value,
+        text: $("planText").value.trim()
+    });
+
+    $("planTime").value = "";
+    $("planText").value = "";
+
+    save("plans", plans);
+    renderAll();
+});
+
+function renderAll() {
+    renderTasks();
+    renderNotes();
+    renderHabits();
+    renderPlans();
+}
+
+renderAll();
+</script>
+
+</body>
+</html>
